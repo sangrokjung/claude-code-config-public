@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '🚀 Claude Code 세션 시작 - '$(date '+%Y-%m-%d %H:%M:%S')"
+          }
+        ],
+        "description": "세션 시작 알림"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '👋 세션 종료'"
+          }
+        ],
+        "description": "세션 종료 알림"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "tool == \"Write\"",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{const i=JSON.parse(d);const p=i.tool_input?.file_path||'';console.error('[Hook] 📝 저장됨: '+p);console.log(d)})\""
+          }
+        ],
+        "description": "파일 저장 알림"
+      },
+      {
+        "matcher": "tool == \"Edit\"",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{const i=JSON.parse(d);const p=i.tool_input?.file_path||'';console.error('[Hook] ✏️ 수정됨: '+p);console.log(d)})\""
+          }
+        ],
+        "description": "파일 수정 알림"
+      },
+      {
+        "matcher": "tool == \"Bash\" && tool_input.command matches \"gh pr create\"",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c);process.stdin.on('end',()=>{const i=JSON.parse(d);const out=i.tool_output?.output||'';const m=out.match(/https:\\/\\/github.com\\/[^/]+\\/[^/]+\\/pull\\/\\d+/);if(m)console.error('[Hook] 🔗 PR: '+m[0]);console.log(d)})\""
+          }
+        ],
+        "description": "PR 생성 시 URL 안내"
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"작업 완료\" with title \"Claude Code\" sound name \"Glass\"' 2>/dev/null || notify-send 'Claude Code' '작업 완료' 2>/dev/null || true"
+          }
+        ],
+        "description": "macOS 알림"
+      }
+    ]
+  }
+}

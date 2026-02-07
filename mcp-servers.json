@@ -1,0 +1,246 @@
+{
+  "description": "Recommended MCP servers for Claude Code",
+  "servers": {
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp",
+      "description": "Supabase database management (OAuth required)"
+    },
+    "tosspayments-integration-guide": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["--", "-y", "@tosspayments/integration-guide-mcp@latest"],
+      "env": {},
+      "description": "Toss Payments integration guide and API reference"
+    },
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "env": {},
+      "description": "Real-time library documentation (React 19, Next.js 15, etc.)"
+    },
+    "sequential-thinking": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "env": {},
+      "description": "Structured problem-solving with step-by-step analysis"
+    },
+    "memory": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "env": {},
+      "description": "Persistent context across sessions (knowledge graph)"
+    },
+    "youtube-transcript": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@fabriqa.ai/youtube-transcript-mcp@latest"],
+      "env": {},
+      "description": "YouTube video transcript extraction"
+    },
+    "remotion": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@remotion/mcp"],
+      "env": {},
+      "description": "Remotion video creation framework documentation and tools"
+    },
+    "stitch": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "stitch-mcp"],
+      "env": {
+        "GOOGLE_CLOUD_PROJECT": "${GOOGLE_CLOUD_PROJECT}"
+      },
+      "description": "Stitch UI prototyping and screen generation"
+    },
+    "n8n-mcp": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "n8n-mcp"],
+      "env": {
+        "N8N_API_URL": "${N8N_API_URL}",
+        "N8N_API_KEY": "${N8N_API_KEY}"
+      },
+      "description": "n8n workflow automation management"
+    },
+    "analytics-mcp": {
+      "type": "stdio",
+      "command": "analytics-mcp",
+      "args": [],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "${GOOGLE_APPLICATION_CREDENTIALS}",
+        "GOOGLE_PROJECT_ID": "${GOOGLE_PROJECT_ID}"
+      },
+      "description": "Google Analytics reporting and real-time data"
+    },
+    "hyperbrowser": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "hyperbrowser-mcp"],
+      "env": {
+        "HYPERBROWSER_API_KEY": "${HYPERBROWSER_API_KEY}"
+      },
+      "description": "Cloud browser automation, scraping, and structured data extraction"
+    },
+    "exa": {
+      "type": "http",
+      "url": "https://mcp.exa.ai/mcp",
+      "description": "Exa AI-powered web search and company research"
+    },
+    "coingecko": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@coingecko/coingecko-mcp"],
+      "env": {},
+      "description": "Cryptocurrency market data, prices, and on-chain analytics"
+    },
+    "alpha-vantage": {
+      "type": "http",
+      "url": "https://mcp.alphavantage.co/mcp?apikey=${ALPHA_VANTAGE_API_KEY}",
+      "description": "Stock market data, financial indicators, and economic data"
+    },
+    "fred": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "fred-mcp-server"],
+      "env": {
+        "FRED_API_KEY": "${FRED_API_KEY}"
+      },
+      "description": "Federal Reserve Economic Data (FRED) API"
+    },
+    "korea-stock": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "korea-stock-mcp"],
+      "env": {
+        "DART_API_KEY": "${DART_API_KEY}"
+      },
+      "description": "Korean stock market data and DART corporate disclosures"
+    },
+    "gmail": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@gongrzhe/server-gmail-autoauth-mcp"],
+      "env": {},
+      "description": "Gmail read, send, search, and label management"
+    },
+    "google-calendar": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@cocal/google-calendar-mcp@latest"],
+      "env": {
+        "GOOGLE_OAUTH_CREDENTIALS": "${GOOGLE_OAUTH_CREDENTIALS}"
+      },
+      "description": "Google Calendar event management and scheduling"
+    },
+    "desktop-commander": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@wonderwhy-er/desktop-commander"],
+      "env": {},
+      "description": "Local filesystem access and terminal control"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"],
+      "env": {},
+      "description": "Browser automation and E2E testing"
+    },
+    "sentry": {
+      "type": "http",
+      "url": "https://mcp.sentry.dev/mcp",
+      "description": "Production error tracking and performance monitoring (OAuth required)"
+    },
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
+      "description": "GitHub repository, PR, and issue management"
+    },
+    "data-go-nps": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["data-go-mcp.nps-business-enrollment@latest"],
+      "env": {},
+      "description": "Korean NPS business enrollment verification"
+    },
+    "data-go-nts": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["data-go-mcp.nts-business-verification@latest"],
+      "env": {},
+      "description": "Korean NTS business registration verification"
+    },
+    "data-go-pps": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["data-go-mcp.pps-narajangteo@latest"],
+      "env": {},
+      "description": "Korean public procurement (Nara Jangteo) bid/contract search"
+    },
+    "data-go-fsc": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["data-go-mcp.fsc-financial-info@latest"],
+      "env": {},
+      "description": "Korean FSC corporate financial statements"
+    },
+    "data-go-msds": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["data-go-mcp.msds-chemical-info@latest"],
+      "env": {},
+      "description": "Korean MSDS chemical safety and regulatory information"
+    }
+  },
+  "env_template": {
+    "N8N_API_URL": "https://your-n8n-instance.example.com",
+    "N8N_API_KEY": "your-n8n-api-key",
+    "GOOGLE_APPLICATION_CREDENTIALS": "~/.config/gcloud/application_default_credentials.json",
+    "GOOGLE_PROJECT_ID": "your-gcp-project-id",
+    "GOOGLE_CLOUD_PROJECT": "your-gcp-project-id",
+    "HYPERBROWSER_API_KEY": "hb_your-key",
+    "ALPHA_VANTAGE_API_KEY": "your-alpha-vantage-key",
+    "FRED_API_KEY": "your-fred-api-key",
+    "DART_API_KEY": "your-dart-api-key",
+    "GOOGLE_OAUTH_CREDENTIALS": "~/.config/google-calendar-mcp/gcp-oauth.keys.json",
+    "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_your-token"
+  },
+  "install_commands": {
+    "supabase": "claude mcp add --transport http supabase https://mcp.supabase.com/mcp",
+    "tosspayments-integration-guide": "claude mcp add tosspayments-integration-guide -- npx -- -y @tosspayments/integration-guide-mcp@latest",
+    "context7": "claude mcp add context7 -- npx -y @upstash/context7-mcp@latest",
+    "sequential-thinking": "claude mcp add sequential-thinking -- npx -y @modelcontextprotocol/server-sequential-thinking",
+    "memory": "claude mcp add memory -- npx -y @modelcontextprotocol/server-memory",
+    "youtube-transcript": "claude mcp add youtube-transcript -- npx @fabriqa.ai/youtube-transcript-mcp@latest",
+    "remotion": "claude mcp add remotion -- npx -y @remotion/mcp",
+    "stitch": "claude mcp add stitch -- npx -y stitch-mcp",
+    "n8n-mcp": "claude mcp add n8n-mcp -- npx -y n8n-mcp",
+    "analytics-mcp": "claude mcp add analytics-mcp -- analytics-mcp",
+    "hyperbrowser": "claude mcp add hyperbrowser -- npx -y hyperbrowser-mcp",
+    "exa": "claude mcp add --transport http exa https://mcp.exa.ai/mcp",
+    "coingecko": "claude mcp add coingecko -- npx -y @coingecko/coingecko-mcp",
+    "alpha-vantage": "claude mcp add --transport http alpha-vantage 'https://mcp.alphavantage.co/mcp?apikey=YOUR_KEY'",
+    "fred": "claude mcp add fred -- npx -y fred-mcp-server",
+    "korea-stock": "claude mcp add korea-stock -- npx -y korea-stock-mcp",
+    "gmail": "claude mcp add gmail -- npx -y @gongrzhe/server-gmail-autoauth-mcp",
+    "google-calendar": "claude mcp add google-calendar -- npx -y @cocal/google-calendar-mcp@latest",
+    "desktop-commander": "claude mcp add desktop-commander -- npx -y @wonderwhy-er/desktop-commander",
+    "playwright": "claude mcp add playwright -- npx @playwright/mcp@latest",
+    "sentry": "claude mcp add --transport http sentry https://mcp.sentry.dev/mcp",
+    "github": "claude mcp add github -- npx -y @modelcontextprotocol/server-github",
+    "data-go-nps": "claude mcp add data-go-nps -- uvx data-go-mcp.nps-business-enrollment@latest",
+    "data-go-nts": "claude mcp add data-go-nts -- uvx data-go-mcp.nts-business-verification@latest",
+    "data-go-pps": "claude mcp add data-go-pps -- uvx data-go-mcp.pps-narajangteo@latest",
+    "data-go-fsc": "claude mcp add data-go-fsc -- uvx data-go-mcp.fsc-financial-info@latest",
+    "data-go-msds": "claude mcp add data-go-msds -- uvx data-go-mcp.msds-chemical-info@latest"
+  }
+}
